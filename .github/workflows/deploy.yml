@@ -27,9 +27,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
         env:
-          # Served at https://hephaistos-io.github.io/pirr-homepage/ (no custom domain yet).
-          # With a custom domain: add public/CNAME and set this to /.
-          BASE_PATH: /pirr-homepage/
+          # Served at the root of the custom domain pirr.dev (public/CNAME).
+          BASE_PATH: /
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build/client

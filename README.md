@@ -7,7 +7,7 @@ Setup copied from hephaistos-io/homepage; design to follow.
 npm install
 npm run dev        # local dev server
 npm run build      # prerendered static site in build/client
-BASE_PATH=/pirr-homepage/ npm run build && BASE_PATH=/pirr-homepage/ npm run preview  # as deployed
+npm run preview    # serve build/client like GitHub Pages
 npm run typecheck
 ```
 
@@ -21,7 +21,9 @@ serves for missing files; the app boots and renders the catch-all route.
 Deploy: `.github/workflows/deploy.yml` builds on push to `main`. In repo
 Settings → Pages, set Source to "GitHub Actions".
 
-The site currently lives at `https://hephaistos-io.github.io/pirr-homepage/`,
-so the workflow builds with `BASE_PATH=/pirr-homepage/`. For a custom domain:
-add `public/CNAME`, set `BASE_PATH: /` in the workflow, and configure the
-domain in Settings → Pages.
+Custom domain: `public/CNAME` (pirr.dev), so the site lives at `/` and the
+workflow builds with `BASE_PATH=/`. In Settings → Pages, set the custom domain
+to pirr.dev. DNS: `A` records for the apex to GitHub Pages' IPs
+(185.199.108.153, .109.153, .110.153, .111.153), optionally `www` CNAME to
+`hephaistos-io.github.io`. `BASE_PATH` only needs changing if the site moves to
+a sub-path; `scripts/spa-404.mjs` handles that case too.
