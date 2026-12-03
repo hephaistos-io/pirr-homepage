@@ -1,0 +1,131 @@
+/*
+ * pirr homepage — the site's only stylesheet.
+ *
+ * Order of precedence is set by cascade layers, not by selector tricks:
+ * later layers win regardless of specificity, so print rules beat component
+ * rules without !important.
+ *
+ *   tokens      every colour, font, size and line weight, defined once
+ *   base        element defaults
+ *   layout      page shell: header, main, footer
+ *   components  one block per component, states and breakpoints nested inside
+ *   print       paper output
+ *
+ * Responsive rules: viewport media queries only for page-level things
+ * (600px = phone). Components that rearrange when their own space runs out
+ * use container queries against their own width, with the exact width at
+ * which their columns stop fitting.
+ *
+ * Labels that sit on lines (guides, rules, ticks) use text-box-trim, so their
+ * box is exactly cap height to baseline and offsets are measured from the ink.
+ * Browsers without it fall back to the full line box; alignment is near-equal.
+ */
+@layer tokens, base, layout, components, print;
+
+/* ─── tokens ──────────────────────────────────────────────────────────── */
+@layer tokens {
+  :root {
+    /* light-dark(<light>, <dark>) follows the visitor's colour scheme. */
+    color-scheme: light dark;
+    --paper: light-dark(#f3f2ee, #141414);
+    --ink: light-dark(#161616, #ebeae5);
+    --accent: light-dark(#e10600, #ff2a1a);
+
+    /* Derived from paper/ink, so they follow the scheme automatically. */
+    --muted: color-mix(in oklab, var(--ink) 62%, var(--paper));
+    --line: var(--ink);
+    --line-soft: color-mix(in oklab, var(--ink) 18%, var(--paper));
+    --line-guide: color-mix(in oklab, var(--ink) 45%, transparent);
+    --fill-soft: color-mix(in oklab, var(--ink) 4%, var(--paper));
+
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Type scale (px on screen; print has its own pt sizes). */
+    --text-xs: 11px;    /* spec labels, thumbnail labels */
+    --text-label: 12px; /* mono labels */
+    --text-footer: 13px;
+    --text-sm: 14px;
+    --text-body: 15px;
+    --text-md: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+
+    --hairline: 1px solid var(--line);
+    /* Trim a text box to cap height..baseline (see header). */
+    --trim-to-ink: trim-both cap alphabetic;
+    --touch: 44px;      /* minimum hit target */
+    --page-max: 1200px;
+    --gutter: 40px;
+  }
+}
+
+/* ─── base ────────────────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+  :root {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--paper);
+  }
+  body { margin: 0; background: var(--paper); }
+  a { color: inherit; }
+  h1, h2, h3, h4, h5, h6, blockquote { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+
+  .mono { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 400; }
+  .muted { color: var(--muted); }
+  .print-only { display: none; }
+}
+
+/* ─── layout ──────────────────────────────────────────────────────────── */
+@layer layout {
+  .shell {
+    min-height: 100vh; display: flex; flex-direction: column;
+    max-width: var(--page-max); margin: 0 auto; padding: 0 var(--gutter);
+    @media (max-width: 600px) { padding: 0 16px; }
+  }
+
+  .header {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    padding: 28px 0; border-bottom: var(--hairline);
+  }
+  .brand { font-size: 20px; line-height: 1; color: var(--ink); }
+  .nav {
+    display: flex; gap: 28px; align-items: center; font-size: var(--text-sm); font-weight: 500;
+    & a {
+      text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; gap: 2px;
+      &:hover, &.active { color: var(--ink); }
+    }
+  }
+
+  .main { flex: 1; display: flex; flex-direction: column; }
+
+  .footer {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 24px 0; border-top: var(--hairline); color: var(--muted); font-size: var(--text-footer);
+  }
+
+  .page {
+    padding: 64px 0;
+    & h2 { font-size: 2rem; margin: 0 0 16px; }
+  }
+}
+
+
+/* ─── components ──────────────────────────────────────────────────────── */
+@layer components {
+}
+
+/* ─── print ───────────────────────────────────────────────────────────── */
+@layer print {
+  @media print {
+    /* Always the light scheme on paper, and pure black on white. */
+    :root { color-scheme: light; --paper: #ffffff; --ink: #000000; --muted: #3a3a3a; }
+    body { background: #ffffff; }
+    .header, .footer { display: none; }
+    .print-only { display: inline; }
+    .shell { max-width: none; padding: 0; min-height: 0; }
+    a { text-decoration: none; }
+  }
+}
