@@ -310,6 +310,11 @@
   }
   .detail > .detail-lede { font-family: var(--font-display); font-size: var(--text-lede); line-height: 1.4; color: var(--red-text); }
   .detail-shot { display: block; width: 100%; height: auto; border: 1px solid var(--hair); }
+  .shot-placeholder {
+    aspect-ratio: 16 / 9; border-style: dashed; background: var(--fill);
+    display: grid; place-items: center; padding: 16px; text-align: center;
+    & .lbl { line-height: 1.7; }
+  }
   .specs {
     margin: 0; border-top: 1px solid var(--hair);
     & > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); border-bottom: 1px solid var(--hair); }

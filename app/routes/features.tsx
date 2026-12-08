@@ -22,7 +22,7 @@ function Card({ f }: { f: Feature }) {
         <span className="lbl muted">Detail {f.letter}</span>
       </header>
       <p className="detail-lede"><Text>{f.lede}</Text></p>
-      {f.screenshot && (
+      {f.screenshot ? (
         <img
           className="detail-shot"
           src={f.screenshot.src}
@@ -31,6 +31,15 @@ function Card({ f }: { f: Feature }) {
           alt={f.screenshotAlt}
           loading="lazy"
         />
+      ) : (
+        // Until the folder has a screenshot.* file: a frame saying what goes here.
+        <div className="detail-shot shot-placeholder" role="img" aria-label={`Screenshot to come: ${f.screenshotAlt ?? f.title}`}>
+          <span className="lbl muted">
+            [Screenshot]
+            <br />
+            {f.screenshotAlt ?? f.title}
+          </span>
+        </div>
       )}
       <p><Text>{f.text}</Text></p>
       <dl className="specs">

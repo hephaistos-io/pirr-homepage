@@ -37,7 +37,7 @@ export default {
 
 ## 3. Screenshot
 
-Drop one image named `screenshot.<ext>` in the folder. Its size is read at build time; it is shown full card width between the lede and the text. A screenshot without `screenshotAlt` fails the build, as do two screenshot files in one folder.
+Without one, the card shows a dashed placeholder frame captioned with `screenshotAlt` (or the title). Drop one image named `screenshot.<ext>` in the folder to replace it. Its size is read at build time; it is shown full card width between the lede and the text. A screenshot without `screenshotAlt` fails the build, as do two screenshot files in one folder.
 
 ## 4. Check
 
