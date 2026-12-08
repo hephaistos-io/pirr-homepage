@@ -73,3 +73,21 @@ export const STEPS: [title: string, text: string][] = [
   ['Answer its questions', 'You get a notification for each question. Answer them together and the agent carries on.'],
   ['Push the branch', 'Read its reports, review its commits and push the branch.'],
 ]
+
+/**
+ * The red-pen working-out under the headline that explains the name. The last
+ * working line ends in the drawn πr² (`<HandName>`), so it is not written here.
+ */
+export const NAME_WORKING = {
+  question: 'why this name?',
+  steps: ['agent lives in a circle', 'reach = r'],
+  result: 'worst case =',
+  aside: '(+ it runs on pi. two jokes, one name.)',
+}
+
+/** The drafter (red) and the checker (grey) settle the pronunciation. */
+export const NAME_THREAD: { pen: 'drafter' | 'checker'; text: string; initials?: string }[] = [
+  { pen: 'drafter', text: 'it’s pronounced pi-r-squared.' },
+  { pen: 'checker', text: '— nobody says that. it’s “pirr”.' },
+  { pen: 'drafter', text: 'fine. both.', initials: 'chk ✓' },
+]

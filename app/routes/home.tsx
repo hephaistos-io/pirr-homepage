@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import DownloadLink from '../components/DownloadLink'
+import NameNote from '../components/NameNote'
 import { useReleases } from '../components/ReleaseProvider'
 import RevisionCloud from '../components/RevisionCloud'
 import SectionHeading from '../components/SectionHeading'
@@ -36,6 +37,7 @@ export default function Home() {
           </p>
         </div>
         <p className="hand headline-aside" aria-hidden="true">{HEADLINE_ASIDE}</p>
+        <NameNote />
 
         <ol className="claims">
           {CLAIMS.map((c) => {
