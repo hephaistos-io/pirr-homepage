@@ -39,12 +39,14 @@ Nothing numbered or versioned is typed into the pages.
 - **Features** (`app/features/<nn>-<slug>/`): one folder per feature with
   `feature.ts` and an optional `screenshot.png`. Letters, group ranges and the
   Overview's links are derived. See `.claude/skills/add-feature/SKILL.md`.
-- **Releases**: the build reads the app's update manifest
-  (`https://updates.pirr.dev/stable/latest.json`) through the
-  `releaseManifest()` plugin in `vite.config.ts`. The title block's Rev and
-  Date, the Overview's stamp and the release notes sheet come from it. A build
-  that cannot read it fails. Offline, set
+- **Releases**: each visit reads the app's update manifest
+  (`https://updates.pirr.dev/stable/latest.json`, `ReleaseProvider`) and shows
+  the title block's Rev and Date, the Overview's stamp and the release notes
+  sheet from it. The build reads the same manifest (`releaseManifest()` in
+  `vite.config.ts`) for the prerendered HTML and as the fallback: if the
+  visit-time read fails, the build's copy stays and the page says it may be
+  out of date. A build that cannot read the manifest fails. Offline, set
   `RELEASE_MANIFEST_FILE=dev/release-manifest.sample.json`; to try another
-  manifest, `RELEASE_MANIFEST_URL=…`.
-  The deploy workflow rebuilds daily and on a `repository_dispatch` of type
-  `release`, so a new release reaches the site without a commit here.
+  manifest, `RELEASE_MANIFEST_URL=…`. The deploy workflow also rebuilds daily
+  to keep the fallback fresh. The visit-time read needs updates.pirr.dev to
+  allow pirr.dev in its CORS policy.

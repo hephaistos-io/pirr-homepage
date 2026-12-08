@@ -1,13 +1,14 @@
-import { LATEST } from '../release'
 import { SHEETS } from '../sheets'
 import { BUILT_ON, MAKER, NAME } from '../site'
 import Logo from './Logo'
+import { useReleases } from './ReleaseProvider'
 
 /**
  * The title block in the corner of every sheet. Rev and date are the current
  * release's; the sheet number is the page's place in app/sheets.ts.
  */
 export default function TitleBlock({ drawing, number }: { drawing: string; number?: number }) {
+  const { latest, status, builtOn } = useReleases()
   return (
     <section className="title-block" aria-label="Title block">
       <dl className="lbl">
@@ -21,11 +22,11 @@ export default function TitleBlock({ drawing, number }: { drawing: string; numbe
         </div>
         <div>
           <dt>Rev</dt>
-          <dd>{LATEST.version}</dd>
+          <dd>{latest.version}{status === 'stale' && <span className="tb-stale" title={`As of ${builtOn}; may be out of date`}>As of {builtOn}</span>}</dd>
         </div>
         <div>
           <dt>Date</dt>
-          <dd><time dateTime={LATEST.date}>{LATEST.date}</time></dd>
+          <dd><time dateTime={latest.date}>{latest.date}</time></dd>
         </div>
         <div>
           <dt>Sheet</dt>

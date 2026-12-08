@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse } from 'react-router'
 import type { Route } from './+types/root'
+import { ReleaseProvider } from './components/ReleaseProvider'
 import SiteLayout from './components/SiteLayout'
 import './app.css'
 
@@ -32,9 +33,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <SiteLayout>
-      <Outlet />
-    </SiteLayout>
+    <ReleaseProvider>
+      <SiteLayout>
+        <Outlet />
+      </SiteLayout>
+    </ReleaseProvider>
   )
 }
 

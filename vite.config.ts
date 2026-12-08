@@ -3,6 +3,7 @@ import mdx from '@mdx-js/rollup'
 import { reactRouter } from '@react-router/dev/vite'
 import { imageSize } from 'image-size'
 import { defineConfig, type Plugin } from 'vite'
+import { MANIFEST_URL } from './app/site.ts'
 
 /**
  * `import img from './x.png?dims'` -> `{ src, width, height }`.
@@ -28,8 +29,6 @@ function imageDims(): Plugin {
     },
   }
 }
-
-const MANIFEST_URL = 'https://updates.pirr.dev/stable/latest.json'
 
 /**
  * `import manifest from 'virtual:release-manifest'` -> the app's update
@@ -59,7 +58,7 @@ function releaseManifest(): Plugin {
     async load(id) {
       if (id !== `\0${ID}`) return null
       manifest ??= read()
-      return `export default ${await manifest}`
+      return `export default ${await manifest}\nexport const fetchedAt = ${JSON.stringify(new Date().toISOString().slice(0, 10))}`
     },
   }
 }

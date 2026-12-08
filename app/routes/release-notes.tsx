@@ -1,9 +1,9 @@
 import DownloadLink from '../components/DownloadLink'
+import { StaleNote, useReleases } from '../components/ReleaseProvider'
 import SectionHeading from '../components/SectionHeading'
 import SheetIntro from '../components/SheetIntro'
 import Text from '../components/Text'
 import { title } from '../meta'
-import { LATEST, RELEASES } from '../release'
 import { NAME } from '../site'
 import type { Route } from './+types/release-notes'
 
@@ -13,6 +13,7 @@ export const meta: Route.MetaFunction = () => [
 ]
 
 export default function ReleaseNotes() {
+  const { all: RELEASES, latest: LATEST } = useReleases()
   return (
     <>
       <SheetIntro
@@ -25,6 +26,7 @@ export default function ReleaseNotes() {
               <span>{LATEST.version}</span>
               <time className="lbl" dateTime={LATEST.date}>{LATEST.date}</time>
             </p>
+            <StaleNote />
             <DownloadLink>Download for Mac</DownloadLink>
             <p className="small muted">
               Already installed? <span className="wm">{NAME}</span> updates itself, or use Check for Updates… in the{' '}

@@ -1,12 +1,12 @@
 import { Link } from 'react-router'
 import DownloadLink from '../components/DownloadLink'
+import { useReleases } from '../components/ReleaseProvider'
 import RevisionCloud from '../components/RevisionCloud'
 import SectionHeading from '../components/SectionHeading'
 import Text from '../components/Text'
 import { CLAIMS, HEADLINE, HEADLINE_ASIDE, HEADLINE_NOTE, STEPS } from '../content/overview'
 import { feature } from '../features'
 import { title } from '../meta'
-import { LATEST } from '../release'
 import { sheetFor } from '../sheets'
 import { NAME } from '../site'
 import type { Route } from './+types/home'
@@ -20,6 +20,7 @@ const PATH = ''
 
 export default function Home() {
   const { sheet, number } = sheetFor(PATH)
+  const { latest } = useReleases()
   return (
     <>
       <section className="overview">
@@ -82,7 +83,7 @@ export default function Home() {
           <span className="lbl stamp">
             Checked by you
             <br />
-            Approved · Rev {LATEST.version}
+            Approved · Rev {latest.version}
           </span>
         </div>
       </section>

@@ -1,10 +1,8 @@
 // Provided by the releaseManifest() plugin in vite.config.ts.
 declare module 'virtual:release-manifest' {
-  const manifest: {
-    version: string
-    notes?: string
-    pub_date: string
-    releases?: { version: string; date: string; notes: string }[]
-  }
+  import type { Manifest } from './release'
+  const manifest: Manifest
+  /** The day the build read the manifest, YYYY-MM-DD. */
+  export const fetchedAt: string
   export default manifest
 }

@@ -1,12 +1,20 @@
-import manifest from 'virtual:release-manifest'
+import built, { fetchedAt } from 'virtual:release-manifest'
 
 /**
- * Releases, read from the app's update manifest at build time (see
- * releaseManifest() in vite.config.ts). The current revision, its date and the
- * release notes sheet all come from here: never type a version into the site.
+ * Releases, from the app's update manifest. The page reads the manifest when
+ * someone visits (ReleaseProvider); the copy read at build time (see
+ * releaseManifest() in vite.config.ts) is what the prerendered HTML shows and
+ * the fallback when the visit-time read fails. Never type a version into the site.
  */
 export type NoteSection = { kind?: string; items: string[] }
 export type Release = { version: string; date: string; sections: NoteSection[]; summary: string }
+export type Manifest = {
+  version: string
+  notes?: string
+  pub_date: string
+  releases?: { version: string; date: string; notes: string }[]
+}
+export type Releases = { all: readonly Release[]; latest: Release }
 
 /**
  * Notes are plain text, as the app shows them: sections separated by a blank
@@ -38,20 +46,36 @@ const summarize = (sections: NoteSection[]) =>
     .map((s) => `${s.items.length} ${s.kind!.toLowerCase()}`)
     .join(' · ') || 'Notes'
 
-const raw = manifest.releases?.length
-  ? manifest.releases
-  : [{ version: manifest.version, date: manifest.pub_date.slice(0, 10), notes: manifest.notes ?? '' }]
-
-/** Every release, newest first. */
-export const RELEASES: readonly Release[] = raw.map((r) => {
-  const sections = parseNotes(r.notes)
-  return { version: r.version, date: r.date, sections, summary: summarize(sections) }
-})
-
-/** The current release: the site's revision and date. */
-export const LATEST: Release = RELEASES.find((r) => r.version === manifest.version) ?? {
-  version: manifest.version,
-  date: manifest.pub_date.slice(0, 10),
-  sections: [],
-  summary: 'Notes',
+/** Whether a value read over the network has the manifest's shape. */
+export function isManifest(m: unknown): m is Manifest {
+  const x = m as Manifest
+  return (
+    typeof x?.version === 'string' &&
+    typeof x.pub_date === 'string' &&
+    (x.releases === undefined ||
+      (Array.isArray(x.releases) &&
+        x.releases.every((r) => typeof r?.version === 'string' && typeof r.date === 'string' && typeof r.notes === 'string')))
+  )
 }
+
+export function releasesFrom(manifest: Manifest): Releases {
+  const raw = manifest.releases?.length
+    ? manifest.releases
+    : [{ version: manifest.version, date: manifest.pub_date.slice(0, 10), notes: manifest.notes ?? '' }]
+  const all = raw.map((r) => {
+    const sections = parseNotes(r.notes)
+    return { version: r.version, date: r.date, sections, summary: summarize(sections) }
+  })
+  const latest = all.find((r) => r.version === manifest.version) ?? {
+    version: manifest.version,
+    date: manifest.pub_date.slice(0, 10),
+    sections: [],
+    summary: 'Notes',
+  }
+  return { all, latest }
+}
+
+/** The releases as read at build time. */
+export const BUILT: Releases = releasesFrom(built)
+/** When the build read the manifest (YYYY-MM-DD). */
+export const BUILT_ON = fetchedAt

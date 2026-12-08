@@ -200,7 +200,9 @@
     & .tb-title .logo { stroke-width: 1.2; }
     & .tb-drawing { font-family: var(--font-display); letter-spacing: .22em; font-size: var(--text-body); text-transform: uppercase; }
     & .tb-wide { grid-column: span 2; }
+    & .tb-stale { display: block; margin-top: 2px; color: var(--red-text); white-space: nowrap; letter-spacing: .06em; }
   }
+  .stale-note { margin: 0; color: var(--red-text); }
 
   /* ── Overview ── */
   .overview {
