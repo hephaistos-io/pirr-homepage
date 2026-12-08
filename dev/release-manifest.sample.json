@@ -1,0 +1,68 @@
+{
+  "version": "0.9.0",
+  "notes": "Added:\n- You can now attach images and PDFs to a message: paste a screenshot, drop files on the message field or use Attach file. If the session's model cannot see images, you are told right away.\n- You can now check for a new version yourself with Check for Updates… in the πr² menu.\n\nChanged:\n- When you answer the last open question of a session that waits for you, the agent now continues on its own instead of waiting for you to press Continue. A session you paused still waits for Continue.\n- After you send answers on a session's Questions tab, you are taken back to its chat, where you can type your next message right away.\n- A session's Todos tab is now a compact list with one line per item; open an item by its title to see its description, change its status from the circle in front of it, and filter the list by status, starting with what is left to do.\n- In a session's Details, when the cost is not shown, the reason is now written right under it instead of in a tooltip.\n- A session's mocks now have their own Mocks tab, next to Reports, instead of being listed among the reports.\n\nFixed:\n- When you move through buttons with Tab, the main button of a form, such as Send answers, now shows that it is focused like the others do.\n- Starting a new session from Spotlight while πr² is closed now opens πr² with that session, instead of only opening πr².\n- Starting a session no longer adds extra bouncing πr² icons to the Dock.\n- The report window no longer jumps or shows a scrollbar for a moment while a diagram is being drawn.",
+  "releases": [
+    {
+      "version": "0.9.0",
+      "date": "2026-12-07",
+      "notes": "Added:\n- You can now attach images and PDFs to a message: paste a screenshot, drop files on the message field or use Attach file. If the session's model cannot see images, you are told right away.\n- You can now check for a new version yourself with Check for Updates… in the πr² menu.\n\nChanged:\n- When you answer the last open question of a session that waits for you, the agent now continues on its own instead of waiting for you to press Continue. A session you paused still waits for Continue.\n- After you send answers on a session's Questions tab, you are taken back to its chat, where you can type your next message right away.\n- A session's Todos tab is now a compact list with one line per item; open an item by its title to see its description, change its status from the circle in front of it, and filter the list by status, starting with what is left to do.\n- In a session's Details, when the cost is not shown, the reason is now written right under it instead of in a tooltip.\n- A session's mocks now have their own Mocks tab, next to Reports, instead of being listed among the reports.\n\nFixed:\n- When you move through buttons with Tab, the main button of a form, such as Send answers, now shows that it is focused like the others do.\n- Starting a new session from Spotlight while πr² is closed now opens πr² with that session, instead of only opening πr².\n- Starting a session no longer adds extra bouncing πr² icons to the Dock.\n- The report window no longer jumps or shows a scrollbar for a moment while a diagram is being drawn."
+    },
+    {
+      "version": "0.7.4",
+      "date": "2026-12-06",
+      "notes": "Added:\n- The πr² menu shows the release notes of every version.\n- A session's details now show what it has cost, for sessions on an OpenRouter model. For other providers, hovering \"Not shown\" tells you why there is no figure.\n\nChanged:\n- An agent's question now comes with what you need to answer it without reading the session: what it was doing and why it asks, what each option leads to, and which option it recommends.\n- Claude Sonnet 4.5 is no longer offered for new sessions; sessions already on it keep running. OpenRouter's model list is updated (for example GLM 5.4 and Step 5).\n\nFixed:\n- Claude models used through OpenRouter keep their thinking between turns instead of losing it."
+    },
+    {
+      "version": "0.7.3",
+      "date": "2026-12-05",
+      "notes": "Fixed:\n- An update across several versions shows what is new in each of them, not only in the newest."
+    },
+    {
+      "version": "0.7.2",
+      "date": "2026-12-05",
+      "notes": "Fixed:\n- git inside a session can clone and fetch repositories other than the project's own over https.\n- A session can no longer make Pirr run a program on the Mac through a repository it creates inside its worktree."
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12-04",
+      "notes": "Changed:\n- πr² now requires macOS 26 or later.\n- A session now has tabs: Chat, Questions, Todos, Reports and Commits. The agent's questions and the todo list moved from beside the chat to their own tabs, and the chat tells you when questions are waiting.\n- The chat leaves more room for the conversation: the session's name, state and switches share one row, and the message field starts small and grows as you type.\n- The chat shows all times in your local time, and a session that is not running no longer shows its agent as idle.\n- The session lists are tidier: on the start page the state filter is one compact row, the sessions start higher and every project's columns line up; in a project the tabs sit right under its name and the sessions come before the form for a new one; in a narrow window, such as half the screen, each session shows as a block with its buttons in view instead of a table to scroll sideways.\n- Small text such as times, column headings and details is larger, and titles of reports, mocks and projects show as they were written instead of in spaced capitals.\n- Questions show the agent's formatting (code, lists, emphasis) and the Questions page has a title.\n- The Reports list labels reports as well as mocks, and an open report shows its title once.\n- Back links, the model button and project names in group headings are easier to click.\n\nFixed:\n- The start page's count of sessions that need you now includes sessions with open questions and sessions whose answers wait for Continue.\n- The package registries and open internet network settings let a session reach hosts; before, they refused every host."
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12-03",
+      "notes": "Added:\n- Charts in reports can now show data the agent downloaded or computed, such as hourly traffic counts from a CSV file, with up to 10,000 rows per chart.\n- When you start a session, you can name the new branch it works on, for example feature/export-invoices, so its work is ready to push and open a pull request from. Without a name it is pirr/ and the session's ID, as before.\n- Each session has a Commits screen, opened from beside Reports in the chat: the commits on the session's branch with what each changed in every file, the changes not committed yet, and a Push button. The first push creates the branch in the repository, ready for a pull request.\n- On macOS 26 and later, \"New session\" in Spotlight starts a session in one of your projects with your prompt, optionally with an agent you choose.\n- An agent can have a default model and thinking level. A new session with that agent starts with them, and you can still pick others.\n\nChanged:\n- A session's details and its chat header now show the branch the session works on, next to the branch, tag or commit it started from.\n- An agent can now push its session's branch with a plain git push.\n- A session you don't name is now named after your first prompt instead of its project."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-03",
+      "notes": "Added:\n- When the model fails and πr² tries again by itself, the status above the message box now shows RETRYING with the attempt, instead of an error for every attempt.\n- In a chat, you can now change the session's model and thinking level by clicking the model above the message box, for example when a model keeps failing. The chat shows the change.\n\nChanged:\n- πr²'s log file no longer grows without limit: it stays at about 4 MB at most, keeping the most recent entries.\n- With Show tool calls on, the tool calls in a chat now always start folded, also when one failed, so the agent's replies are easier to find; a failure still shows on the folded row.\n- When the model keeps failing, the chat now shows a single line saying how often it failed and that the agent stopped, so you know to send a message to continue.\n\nFixed:\n- A model that takes more than two minutes to start answering no longer fails with \"Connection error.: other side closed\".\n- Updating πr² no longer leaves an extra πr² icon in the Dock that says \"Application Not Responding\".\n- After you press Continue on the start page or the Questions page, the banner now goes away as soon as the agent has picked up what waited, instead of staying for a few seconds."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-03",
+      "notes": "Added:\n- When you start a session, you can now choose how much the model thinks before it answers.\n- The chat can show what the model thought before each reply; turn on Show thinking next to Show tool calls.\n- The message field suggests your skills when you type / at the start of a message, and the session's files when you type @.\n- Files you name with @ reach the agent: small files whole, larger ones by their size, so it reads only the parts it needs.\n- When the agent shows you a design mock, the chat has a card that opens it in its own window, where you can switch between a desktop and a phone width and look at earlier versions; the session's Reports page lists it too.\n- You can mark elements of a mock, write a note on each, and send all the notes to the agent at once; notes stay with the version they were made on, and later versions show them as being about an earlier one.\n- The agent now sees screenshots of the design mocks it publishes, at desktop and phone width, so it can check and correct its own work.\n- You can export a report or a mock as an HTML file from its screen; a report keeps its diagrams and charts. The file goes to Downloads and is shown in Finder.\n- A model provider you add in providers.json can be marked as taking images (modelsTakeImages), so its models see screenshots of the mocks they publish.\n\nChanged:\n- The chat shows your message as you wrote it, with the skill and each file you named marked, instead of the skill's full text."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-03",
+      "notes": "Added:\n- When an update is ready, clicking its notification shows what's new, and you choose to restart now or later.\n- After an update, πr² shows once what's new in the version you now have.\n- In Activity Monitor, each running session now appears under its own name, as \"πr² · \" followed by the name, with the agent's processes beneath it.\n\nChanged:\n- In dark mode, a report is now shown on dark paper instead of bright white paper.\n- The chat no longer shows a report's full text: it says that a report was published or updated, and Open report opens it in its own window.\n- The chat's scrollbar now sits beside the conversation instead of at the window's edge, next to the side column's.\n- Long chats open faster: the last 20 messages show first, and earlier ones load as you scroll up.\n- Scrollbars are now thin lines that match the app's look.\n- The todo list and questions beside the chat no longer touch their scrollbar.\n\nFixed:\n- When you scroll a report, it no longer slides over the revision and zoom controls above it."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-03",
+      "notes": "Added:\n- Each session now has a todo list beside the chat. You and the agent can both add items and subitems, edit them, and mark them done or dropped.\n- When you continue a session in a new one, its todo list comes along, and the agent gets the list with your first message.\n- When your answers or todo changes are waiting for the agent, a Continue button hands them over. You find it in the chat, on the start page and on the Questions page.\n\nChanged:\n- Agents and Skills are now separate tabs with a more compact overview. New ones are created in a popup.\n- In a project's Access tab, the git credential is changed in a popup, and the list of models is folded into a table you can open.\n- Answering a question no longer gets the agent working again by itself. Your answers wait until you press Continue or send a message.\n\nFixed:\n- A message you sent just before a session was paused or the app quit is no longer lost: Continue delivers it."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-02",
+      "notes": "πr² 0.1.0\n\nThe first release."
+    }
+  ],
+  "pub_date": "2026-12-07T12:00:00Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "url": "https://updates.pirr.dev/stable/Pirr_aarch64.dmg",
+      "signature": "sample"
+    }
+  }
+}

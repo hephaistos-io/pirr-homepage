@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The version, dates and release notes are read from the app's update
+  # manifest at build time, so a new release needs a rebuild. pi-r-squared's
+  # release can request one at once:
+  #   gh api repos/hephaistos-io/pirr-homepage/dispatches -f event_type=release
+  # (needs a token with contents:write on this repository). The daily run
+  # catches a release that didn't.
+  repository_dispatch:
+    types: [release]
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read

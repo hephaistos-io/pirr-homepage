@@ -6,8 +6,8 @@ import { defineConfig, type Plugin } from 'vite'
 
 /**
  * `import img from './x.png?dims'` -> `{ src, width, height }`.
- * Dimensions are read at build time so the gallery can lay images out at
- * their real aspect ratio before they load (no layout shift).
+ * Dimensions are read at build time so images are laid out at their real
+ * aspect ratio before they load (no layout shift).
  */
 function imageDims(): Plugin {
   const SUFFIX = '?dims'
@@ -29,10 +29,57 @@ function imageDims(): Plugin {
   }
 }
 
+const MANIFEST_URL = 'https://updates.pirr.dev/stable/latest.json'
+
+/**
+ * `import manifest from 'virtual:release-manifest'` -> the app's update
+ * manifest, read once per build. It is the one source of the current version,
+ * its date and every release's notes, so none of them is ever typed into the
+ * site: a rebuild picks up a new release (the deploy workflow rebuilds daily and
+ * on a `release` dispatch).
+ *
+ * RELEASE_MANIFEST_FILE=<path> reads a local file instead, for working offline
+ * (dev/release-manifest.sample.json has the shape). A build that can read
+ * neither fails: a site with no version is worse than the last deployed one.
+ */
+function releaseManifest(): Plugin {
+  const ID = 'virtual:release-manifest'
+  let manifest: Promise<string> | undefined
+  const read = async () => {
+    const file = process.env.RELEASE_MANIFEST_FILE
+    const text = file ? readFileSync(file, 'utf8') : await fetchManifest()
+    const parsed = JSON.parse(text)
+    if (typeof parsed.version !== 'string' || typeof parsed.pub_date !== 'string')
+      throw new Error(`The release manifest ${file ?? MANIFEST_URL} has no version or pub_date`)
+    return text
+  }
+  return {
+    name: 'release-manifest',
+    resolveId: (source) => (source === ID ? `\0${ID}` : null),
+    async load(id) {
+      if (id !== `\0${ID}`) return null
+      manifest ??= read()
+      return `export default ${await manifest}`
+    },
+  }
+}
+
+async function fetchManifest() {
+  const url = process.env.RELEASE_MANIFEST_URL ?? MANIFEST_URL
+  let response: Response
+  try {
+    response = await fetch(url, { cache: 'no-store' })
+  } catch (error) {
+    throw new Error(`Could not fetch the release manifest from ${url} (${error}). Offline? Set RELEASE_MANIFEST_FILE=dev/release-manifest.sample.json`)
+  }
+  if (!response.ok) throw new Error(`The release manifest at ${url} answered ${response.status}`)
+  return response.text()
+}
+
 export default defineConfig({
   // Must match `basename` in react-router.config.ts.
   base: process.env.BASE_PATH ?? '/',
-  // MDX (e.g. a project's privacy.mdx) compiles to a React component at build
-  // time; it must run before the React Router plugin sees the module.
-  plugins: [imageDims(), { enforce: 'pre', ...mdx() }, reactRouter()],
+  // MDX compiles to a React component at build time; it must run before the
+  // React Router plugin sees the module.
+  plugins: [imageDims(), releaseManifest(), { enforce: 'pre', ...mdx() }, reactRouter()],
 })
