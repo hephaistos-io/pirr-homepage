@@ -292,17 +292,6 @@
   }
 
   /* ── Features ── */
-  .detail-index {
-    flex: 0 1 420px; display: flex; flex-wrap: wrap; gap: 8px;
-    & a {
-      display: inline-flex; align-items: center; gap: 8px; min-height: var(--touch); padding: 0 12px 0 6px;
-      border: 1px solid var(--hair); text-decoration: none; font-size: var(--text-sm);
-    }
-    & a span {
-      width: 26px; height: 26px; border: 1px solid var(--strong); border-radius: 50%;
-      display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--text-label);
-    }
-  }
   .details {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 32px;
   }
@@ -438,7 +427,7 @@
   @media print {
     /* Always the light scheme on paper. */
     :root { color-scheme: light; }
-    .site-header nav, .cta, .detail-index, .latest .button, .assembly + .button { display: none; }
+    .site-header nav, .cta, .latest .button, .assembly + .button { display: none; }
     .sheet { margin: 0; max-width: none; }
     a { text-decoration: none; }
   }

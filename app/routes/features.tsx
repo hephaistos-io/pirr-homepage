@@ -57,20 +57,7 @@ function Card({ f }: { f: Feature }) {
 export default function Features() {
   return (
     <>
-      <SheetIntro
-        path="features"
-        title="What’s different"
-        aside={
-          <nav className="detail-index" aria-label="Details on this sheet">
-            {FEATURES.map((f) => (
-              <a key={f.slug} href={`#detail-${f.letter}`}>
-                <span aria-hidden="true">{f.letter}</span>
-                {f.title}
-              </a>
-            ))}
-          </nav>
-        }
-      >
+      <SheetIntro path="features" title="What’s different">
         Every harness has a chat and sessions. This is what <span className="wm">{NAME}</span> does differently.
       </SheetIntro>
 
