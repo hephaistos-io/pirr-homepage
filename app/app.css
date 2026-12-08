@@ -208,16 +208,27 @@
   .overview {
     padding: 48px 0 40px;
     & > .lbl { margin: 0 0 24px; }
+    /* Phone: the "↑ … allow all" aside points at the headline, so it goes
+       right under it; the "fixed below ↓" note moves down to the claims. */
+    @media (max-width: 600px) {
+      display: flex; flex-direction: column;
+      & .headline { display: contents; }
+      & .headline-note { order: 1; }
+      & .claims, & .cta { order: 2; }
+    }
   }
   .headline {
     display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 32px; margin-bottom: 8px;
-    & .revision-cloud { flex: 0 1 860px; }
+    & .revision-cloud {
+      flex: 0 1 860px;
+      @media (max-width: 600px) { flex: none; }
+    }
     & h1 { margin: 0; font-family: var(--font-display); font-weight: 300; line-height: 1.05; letter-spacing: .02em; font-size: var(--text-headline); }
   }
   .headline-note {
     margin: 0 0 24px; transform: rotate(-4deg);
     & span { display: block; }
-    @media (max-width: 600px) { margin: 8px 0 0 16px; }
+    @media (max-width: 600px) { margin: 24px 0 0 16px; }
   }
   .headline-aside {
     margin: 6px 0 0 300px; transform: rotate(-2deg);
