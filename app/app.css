@@ -104,7 +104,7 @@
     @media (max-width: 600px) { padding: 0; }
   }
 
-  /* Zone marks, as on a drawing frame: columns 8..1 across, and rows A, B, …
+  /* Zone marks, as on a drawing frame: columns 1..8 across, and rows A, B, …
      down from the top at a fixed pitch, as many as the page is tall */
   .zone {
     position: absolute; display: grid; color: var(--muted);

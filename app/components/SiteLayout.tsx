@@ -6,7 +6,7 @@ import DownloadLink from './DownloadLink'
 import Logo from './Logo'
 import TitleBlock from './TitleBlock'
 
-const COLUMNS = ['8', '7', '6', '5', '4', '3', '2', '1']
+const COLUMNS = ['1', '2', '3', '4', '5', '6', '7', '8']
 /** Spreadsheet-style letters: 0 → A, 25 → Z, 26 → AA, 27 → AB … */
 function rowLetter(n: number): string {
   let s = ''
