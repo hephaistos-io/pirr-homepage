@@ -7,7 +7,19 @@ import Logo from './Logo'
 import TitleBlock from './TitleBlock'
 
 const COLUMNS = ['8', '7', '6', '5', '4', '3', '2', '1']
-const ROWS = ['D', 'C', 'B', 'A']
+/** Spreadsheet-style letters: 0 → A, 25 → Z, 26 → AA, 27 → AB … */
+function rowLetter(n: number): string {
+  let s = ''
+  for (n += 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s
+  return s
+}
+
+/**
+ * Row zones have a fixed pitch (--zone-pitch), counted A, B, … upward from the
+ * bottom edge, so a taller page shows more rows rather than taller ones. Enough
+ * are rendered for any page; the zone clips the ones past the top edge.
+ */
+const ROWS = Array.from({ length: 104 }, (_, i) => rowLetter(i))
 
 function Zones({ edge, marks }: { edge: string; marks: string[] }) {
   return (
