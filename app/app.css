@@ -105,7 +105,7 @@
   }
 
   /* Zone marks, as on a drawing frame: columns 8..1 across, and rows A, B, …
-     up from the bottom at a fixed pitch, as many as the page is tall */
+     down from the top at a fixed pitch, as many as the page is tall */
   .zone {
     position: absolute; display: grid; color: var(--muted);
     font-family: var(--font-mono); font-size: var(--text-label);
@@ -121,10 +121,10 @@
   .zone-bottom { bottom: 0; }
   .zone-left, .zone-right {
     top: var(--zone); bottom: var(--zone); width: var(--zone);
-    display: flex; flex-direction: column-reverse; overflow: hidden;
+    display: flex; flex-direction: column; overflow: hidden;
     @media (max-width: 600px) { display: none; }
     & span { flex: none; height: var(--zone-pitch); }
-    & span + span { border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
+    & span + span { border-top: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
   }
   .zone-left { left: 0; }
   .zone-right { right: 0; }

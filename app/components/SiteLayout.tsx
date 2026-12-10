@@ -15,9 +15,9 @@ function rowLetter(n: number): string {
 }
 
 /**
- * Row zones have a fixed pitch (--zone-pitch), counted A, B, … upward from the
- * bottom edge, so a taller page shows more rows rather than taller ones. Enough
- * are rendered for any page; the zone clips the ones past the top edge.
+ * Row zones have a fixed pitch (--zone-pitch), counted A, B, … down from the
+ * top edge, so a taller page shows more rows rather than taller ones. Enough
+ * are rendered for any page; the zone clips the ones past the bottom edge.
  */
 const ROWS = Array.from({ length: 104 }, (_, i) => rowLetter(i))
 
