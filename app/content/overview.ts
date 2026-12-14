@@ -62,7 +62,7 @@ export const CLAIMS: Claim[] = [
   },
   {
     claim: 'Runs agents in parallel, at scale.',
-    fact: 'Ten agents, ten sandboxes, ten branches. None can touch your checkout, your keys or each other. Idle ones hibernate and run nothing.',
+    fact: 'Ten agents, ten sandboxes, ten branches. None can touch your checkout, your keys or each other, or fill your disk. Idle ones hibernate and run nothing.',
     features: ['isolation', 'hibernation'],
   },
 ]
