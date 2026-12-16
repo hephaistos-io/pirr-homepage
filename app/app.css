@@ -305,7 +305,19 @@
   }
   .claim {
     & s { font-size: var(--text-fact); text-decoration-color: var(--red); text-decoration-thickness: 3px; color: var(--muted); }
-    & .hand { display: block; margin-top: 4px; transform: rotate(-3deg); font-size: 24px; }
+    & .hand {
+      display: block; margin: var(--hand-drop, 4px) 0 0 var(--hand-indent, 0);
+      transform: rotate(var(--hand-tilt, -3deg)); font-size: 24px;
+    }
+  }
+  /* A hand doesn't write each note at the same slant: the margin notes take
+     their tilt, indent and drop from a cycle longer than the list of claims. */
+  .claims > li {
+    &:nth-child(6n + 2) { --hand-tilt: -1deg; --hand-indent: 10px; --hand-drop: 7px; }
+    &:nth-child(6n + 3) { --hand-tilt: -4.5deg; --hand-indent: 2px; --hand-drop: 2px; }
+    &:nth-child(6n + 4) { --hand-tilt: 1.5deg; --hand-indent: 20px; --hand-drop: 9px; }
+    &:nth-child(6n + 5) { --hand-tilt: -2deg; --hand-indent: 6px; --hand-drop: 5px; }
+    &:nth-child(6n + 6) { --hand-tilt: -5.5deg; --hand-indent: 14px; --hand-drop: 3px; }
   }
   .claim-arrow { color: var(--red-text); font-size: 22px; line-height: 1.2; }
   .fact {
