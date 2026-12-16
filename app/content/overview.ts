@@ -61,6 +61,19 @@ export const CLAIMS: Claim[] = [
     features: ['spotlight', 'todos'],
   },
   {
+    claim: 'Real-time multiplayer.',
+    note: 'so, screen sharing?',
+    fact: {
+      lead: 'Share the session, not your screen.',
+      points: [
+        'Send a link; each person joins from their own πr². You let them in with the code they read out.',
+        'They prompt, answer questions and note mocks under their own name. The workspace and keys stay on your Mac.',
+        'The relay passes on frames it cannot read: end-to-end encrypted.',
+      ],
+    },
+    features: ['sharing'],
+  },
+  {
     claim: 'Runs agents in parallel, at scale.',
     fact: 'Ten agents, ten sandboxes, ten branches. None can touch your checkout, your keys or each other, or fill your disk. Idle ones hibernate and run nothing.',
     features: ['isolation', 'hibernation'],
